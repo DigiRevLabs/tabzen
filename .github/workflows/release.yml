@@ -1,0 +1,44 @@
+name: Package & Release TabZen Chrome Extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Syntax check JavaScript
+        run: |
+          node --check background/service-worker.js
+          node --check popup/popup.js
+          node --check shared/classifier.js
+
+      - name: Package Chrome Extension ZIP
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${VERSION:-0.1.1}"
+          chmod +x scripts/pack.sh
+          ./scripts/pack.sh "$VERSION"
+          shasum -a 256 "dist/tabzen-${VERSION}.zip" > "dist/tabzen-${VERSION}.zip.sha256"
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/tabzen-*.zip
+            dist/tabzen-*.zip.sha256

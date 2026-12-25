@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "TabZen — Smart Tab Grouper by DigiRevLabs",
   "short_name": "TabZen",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Organize messy browser tabs into clean, color-coded groups and local sessions in one click. Zero accounts, zero tracking.",
   "permissions": [
     "tabs",
