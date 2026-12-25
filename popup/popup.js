@@ -236,3 +236,4 @@ sessionNameInput.addEventListener('keydown', (e) => {
 });
 
 await Promise.all([refreshTabs(), loadSessions()]);
+

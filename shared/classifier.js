@@ -63,3 +63,4 @@ export function classifyUrl(rawUrl) {
   const label = root.charAt(0).toUpperCase() + root.slice(1);
   return { name: label || 'Other', color: 'grey', isFallback: true };
 }
+

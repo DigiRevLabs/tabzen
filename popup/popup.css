@@ -261,6 +261,31 @@ button:active {
   border-top: 1px solid var(--border);
 }
 
+.brand-stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-by {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  color: var(--accent);
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.brand-by:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
 .footer-brand {
   color: var(--accent);
+  text-decoration: none;
 }
+
+.footer-brand:hover {
+  text-decoration: underline;
+}
+

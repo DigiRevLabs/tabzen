@@ -63,3 +63,4 @@ func renderTabZenIcon(size: Int) -> Data {
 for size in [16, 48, 128] {
     try renderTabZenIcon(size: size).write(to: outDir.appendingPathComponent("icon-\(size).png"))
 }
+

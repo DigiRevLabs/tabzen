@@ -1,4 +1,6 @@
-# TabZen — Smart Tab Grouper (Chrome Extension)
+# TabZen — Smart Tab Grouper by [DigiRevLabs](https://digirevlabs.com)
+
+> **Part of the [DigiRevLabs](https://digirevlabs.com) Open-Source Suite** — Explore more native apps, browser tools, and retro games at **[digirevlabs.com](https://digirevlabs.com)**.
 
 A lightweight Manifest V3 Chrome extension by **DigiRevLabs** that groups messy tabs into color-coded Chrome Tab Groups, removes duplicates, and saves local tab sessions—with **zero accounts, zero API keys, and zero tracking**.
 
@@ -21,3 +23,4 @@ Upload `dist/tabzen-0.1.0.zip` to the Chrome Web Store Developer Dashboard (Non-
 
 ## License
 MIT License — Copyright (c) 2026 [DigiRevLabs](https://digirevlabs.com).
+
