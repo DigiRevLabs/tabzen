@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TabZen — DigiRevLabs</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span class="brand-name">TABZEN</span>
+        </div>
+        <span id="tabCountBadge" class="badge">0 tabs</span>
+      </header>
+
+      <section class="actions">
+        <button id="groupBtn" class="btn-primary">
+          <span>Smart Group Tabs</span>
+        </button>
+        <div class="action-row">
+          <button id="dedupeBtn" class="btn-secondary">Close Duplicates</button>
+          <button id="ungroupBtn" class="btn-secondary">Ungroup All</button>
+        </div>
+      </section>
+
+      <div id="statusBar" class="status hidden" role="status" aria-live="polite"></div>
+
+      <section class="section">
+        <div class="section-header">
+          <span class="section-title">QUICK JUMP</span>
+        </div>
+        <input
+          id="searchInput"
+          type="search"
+          class="input"
+          placeholder="Filter open tabs..."
+          autocomplete="off"
+        />
+        <ul id="tabList" class="list"></ul>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <span class="section-title">LOCAL SESSIONS</span>
+        </div>
+        <div class="session-save-row">
+          <input
+            id="sessionNameInput"
+            type="text"
+            class="input"
+            placeholder="Session name (e.g. Research)"
+            maxlength="40"
+          />
+          <button id="saveSessionBtn" class="btn-small">Save</button>
+        </div>
+        <ul id="sessionList" class="list sessions"></ul>
+      </section>
+
+      <footer class="footer">
+        <span>Zero tracking • Local only</span>
+        <span class="footer-brand">DigiRevLabs</span>
+      </footer>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

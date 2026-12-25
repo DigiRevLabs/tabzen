@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "TabZen — Smart Tab Grouper by DigiRevLabs",
+  "short_name": "TabZen",
+  "version": "0.1.0",
+  "description": "Organize messy browser tabs into clean, color-coded groups and local sessions in one click. Zero accounts, zero tracking.",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "TabZen — Organize Tabs",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  }
+}
