@@ -1,11 +1,40 @@
 :root {
-  --bg: #0b0e14;
-  --surface: #141923;
-  --border: rgba(255, 255, 255, 0.09);
-  --text: #f2f5fa;
-  --muted: #919eb4;
-  --accent: #00e5ff;
-  --green: #10b981;
+  color-scheme: dark;
+  --bg: #09090B;
+  --surface: #111114;
+  --surface-2: #18181C;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hi: rgba(255, 255, 255, 0.16);
+  --text: #FAFAFA;
+  --text-2: #A1A1AA;
+  --muted: #71717A;
+  --accent: #22D3EE;
+  --accent-dim: rgba(34, 211, 238, 0.10);
+  --accent-bd: rgba(34, 211, 238, 0.28);
+  --green: #34D399;
+  --green-dim: rgba(52, 211, 153, 0.10);
+  --green-bd: rgba(52, 211, 153, 0.26);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #FFFFFF;
+    --surface: #FAFAFA;
+    --surface-2: #F4F4F5;
+    --border: rgba(9, 9, 11, 0.08);
+    --border-hi: rgba(9, 9, 11, 0.18);
+    --text: #09090B;
+    --text-2: #52525B;
+    --muted: #71717A;
+    --accent: #0E7490;
+    --accent-dim: rgba(14, 116, 144, 0.08);
+    --accent-bd: rgba(14, 116, 144, 0.24);
+    --green: #059669;
+    --green-dim: rgba(5, 150, 105, 0.08);
+    --green-bd: rgba(5, 150, 105, 0.24);
+  }
 }
 
 * {
@@ -15,58 +44,60 @@
 }
 
 body {
-  width: 340px;
+  width: 344px;
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 13px;
   line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
 }
 
 .app {
   padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  background: radial-gradient(circle at top, rgba(0, 229, 255, 0.12), transparent 55%);
+  gap: 13px;
 }
 
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
 }
 
 .brand-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
 }
 
 .brand-name {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   color: var(--text);
 }
 
 .badge {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--accent);
-  background: rgba(0, 229, 255, 0.12);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-bd);
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: 6px;
 }
 
 .actions {
@@ -85,26 +116,32 @@ button {
   cursor: pointer;
   border: none;
   font: inherit;
-  transition: opacity 0.15s ease, transform 0.1s ease;
+  transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out), border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
 }
 
 button:active {
   transform: scale(0.98);
 }
 
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .btn-primary {
   width: 100%;
   height: 36px;
-  border-radius: 9px;
-  background: var(--accent);
-  color: #05080d;
-  font-weight: 700;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
   font-size: 13px;
-  box-shadow: 0 4px 14px rgba(0, 229, 255, 0.25);
+  letter-spacing: -0.01em;
 }
 
 .btn-primary:hover {
-  opacity: 0.92;
+  opacity: 0.9;
 }
 
 .btn-secondary {
@@ -113,31 +150,36 @@ button:active {
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 11.5px;
+  font-weight: 500;
 }
 
 .btn-secondary:hover {
-  border-color: rgba(0, 229, 255, 0.35);
+  background: var(--surface-2);
+  border-color: var(--border-hi);
 }
 
 .btn-small {
-  height: 30px;
+  height: 32px;
   padding: 0 12px;
-  border-radius: 7px;
-  background: rgba(0, 229, 255, 0.14);
-  color: var(--accent);
-  border: 1px solid rgba(0, 229, 255, 0.3);
-  font-size: 11px;
-  font-weight: 600;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-hi);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.btn-small:hover {
+  background: var(--surface-2);
 }
 
 .status {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px;
   color: var(--green);
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.28);
+  background: var(--green-dim);
+  border: 1px solid var(--green-bd);
   padding: 6px 10px;
   border-radius: 8px;
 }
@@ -154,17 +196,17 @@ button:active {
 
 .section-title {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   color: var(--muted);
 }
 
 .input {
   width: 100%;
-  height: 30px;
+  height: 32px;
   padding: 0 10px;
-  border-radius: 7px;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
@@ -173,7 +215,7 @@ button:active {
 }
 
 .input:focus {
-  border-color: rgba(0, 229, 255, 0.5);
+  border-color: var(--accent);
 }
 
 .session-save-row {
@@ -185,7 +227,7 @@ button:active {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
   max-height: 126px;
   overflow-y: auto;
 }
@@ -195,10 +237,11 @@ button:active {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 9px;
-  border-radius: 7px;
+  padding: 6px 10px;
+  border-radius: 8px;
   background: var(--surface);
   border: 1px solid var(--border);
+  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
 }
 
 .list-item.clickable {
@@ -206,7 +249,8 @@ button:active {
 }
 
 .list-item.clickable:hover {
-  border-color: rgba(0, 229, 255, 0.35);
+  background: var(--surface-2);
+  border-color: var(--border-hi);
 }
 
 .item-title {
@@ -215,7 +259,7 @@ button:active {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--text);
 }
 
@@ -235,18 +279,18 @@ button:active {
 .icon-btn {
   background: transparent;
   color: var(--muted);
-  font-size: 10px;
-  padding: 2px 5px;
-  border-radius: 4px;
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 5px;
 }
 
 .icon-btn:hover {
   color: var(--accent);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--surface-2);
 }
 
 .empty {
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--muted);
   padding: 4px 2px;
 }
@@ -257,7 +301,7 @@ button:active {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 10px;
   color: var(--muted);
-  padding-top: 4px;
+  padding-top: 8px;
   border-top: 1px solid var(--border);
 }
 
@@ -269,14 +313,13 @@ button:active {
 
 .brand-by {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9px;
-  color: var(--accent);
+  font-size: 9.5px;
+  color: var(--muted);
   text-decoration: none;
-  opacity: 0.85;
 }
 
 .brand-by:hover {
-  opacity: 1;
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -288,4 +331,3 @@ button:active {
 .footer-brand:hover {
   text-decoration: underline;
 }
-
